@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>ABOALI SOCIAL AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: #fff;
+    }
+    header {
+      padding: 22px 16px;
+      background: #172438;
+      border-bottom: 1px solid #304158;
+    }
+    header h1 {
+      margin: 0;
+      color: #55d6be;
+      font-size: 23px;
+    }
+    header p { color: #b9c6d8; margin-bottom: 0; }
+    main { padding: 18px; max-width: 850px; margin: auto; }
+    .welcome {
+      padding: 22px;
+      background: #1b2b40;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+    .welcome h2 { margin-top: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .item {
+      background: #1b2b40;
+      padding: 18px 12px;
+      border: 1px solid #304158;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .item span { font-size: 25px; }
+    .item h3 { font-size: 15px; }
+    .item p { color: #b9c6d8; font-size: 12px; }
+    .chat {
+      margin-top: 22px;
+      padding: 18px;
+      background: #1b2b40;
+      border-radius: 15px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid #52647b;
+      background: #101827;
+      color: white;
+      font: inherit;
+    }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 13px;
+      background: #20b99e;
+      color: #071b1a;
+      font-weight: bold;
+      border: 0;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    #message { color: #55d6be; }
+    footer {
+      text-align: center;
+      color: #9aabc0;
+      padding: 25px;
+      font-size: 12px;
+    }
+    @media(max-width: 400px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ABOALI SOCIAL AI</h1>
+    <p>منصة الإدارة الذكية وصناعة المحتوى</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>مرحباً بك في مركز القيادة الذكي</h2>
+      <p>ابدأ بإدارة أعمالك الرقمية من مكان واحد.</p>
+    </section>
+
+    <section class="grid">
+      <div class="item">
+        <span>🌐</span>
+        <h3>البحث والمعرفة</h3>
+        <p>البحث العالمي والترجمة</p>
+      </div>
+      <div class="item">
+        <span>✍️</span>
+        <h3>صناعة المحتوى</h3>
+        <p>كتابة المنشورات والأفكار</p>
+      </div>
+      <div class="item">
+        <span>🎨</span>
+        <h3>استوديو الصور</h3>
+        <p>التصميم والإبداع</p>
+      </div>
+      <div class="item">
+        <span>🎬</span>
+        <h3>استوديو الفيديو</h3>
+        <p>إنتاج المقاطع المرئية</p>
+      </div>
+      <div class="item">
+        <span>📱</span>
+        <h3>إدارة المنصات</h3>
+        <p>إدارة حسابات التواصل</p>
+      </div>
+      <div class="item">
+        <span>📊</span>
+        <h3>التحليلات</h3>
+        <p>متابعة النتائج والأداء</p>
+      </div>
+    </section>
+
+    <section class="chat">
+      <h3>المساعد الذكي</h3>
+      <textarea id="request" placeholder="اكتب طلبك هنا..."></textarea>
+      <button onclick="sendRequest()">إرسال الطلب</button>
+      <p id="message">واجهة تجريبية: لم يتم ربط المساعد بالخادم بعد.</p>
+    </section>
+  </main>
+
+  <footer>
+    ABOALI SOCIAL AI — الإصدار الأول
+  </footer>
+
+  <script>
+    function sendRequest() {
+      const request = document.getElementById("request").value.trim();
+      const message = document.getElementById("message");
+      message.textContent = request
+        ? "تم تسجيل طلبك في الواجهة التجريبية. سيتم تفعيل المساعد بعد ربط الخادم."
+        : "يرجى كتابة طلبك أولاً.";
+    }
+  </script>
+</body>
+</html>
