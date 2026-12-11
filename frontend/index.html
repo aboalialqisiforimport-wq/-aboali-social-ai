@@ -152,6 +152,13 @@
         ? "تم تسجيل طلبك في الواجهة التجريبية. سيتم تفعيل المساعد بعد ربط الخادم."
         : "يرجى كتابة طلبك أولاً.";
     }
-  </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script>  </script>
 </body>
 </html>
