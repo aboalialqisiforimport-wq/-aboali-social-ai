@@ -1,0 +1,11 @@
+{
+  "name": "ABOALI SOCIAL AI",
+  "short_name": "ABOALI AI",
+  "description": "منصة الذكاء الاصطناعي لإدارة الأعمال وصناعة المحتوى",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827"
+}
