@@ -55,5 +55,7 @@ def chat(request: ChatRequest):
         "received_message": user_message,
         "reply": "تم استلام طلبك بنجاح. لم يتم ربط نموذج الذكاء الاصطناعي بعد.",
         "ai_connected": False
-    }
-  
+    } 
+  @app.get("/api/ai/discover")
+async def ai_discover():
+    return await discover_all()
