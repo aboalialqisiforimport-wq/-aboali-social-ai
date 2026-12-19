@@ -18,3 +18,19 @@ Thumbs.db
 # ملفات المحررات
 .vscode/
 .idea/
+
+# النسخ الاحتياطية
+*.backup
+*.backup-*
+*.bak
+
+# السجلات والملفات المؤقتة
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# ملفات الحزم والبناء
+*.whl
+build/
+dist/
+node_modules/
