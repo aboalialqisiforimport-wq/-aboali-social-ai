@@ -1,12 +1,14 @@
 """
 ABOALI SOCIAL AI
-AI Discovery Engine - Initial Version
+Free AI Provider Discovery Engine
 
-Discovers public AI model catalogs.
-Discovery does not automatically execute or trust third-party code.
+يكتشف كتالوجات الخدمات والنماذج.
+لا يعتبر الخدمة مجانية للاستخدام الفعلي إلا بعد التحقق.
+لا ينفذ أي كود خارجي ولا ينشئ اشتراكات.
 """
 
 from datetime import datetime, timezone
+import asyncio
 import httpx
 
 
@@ -18,6 +20,9 @@ HUGGINGFACE_URL = (
     "&sort=downloads&direction=-1&limit=30"
 )
 
+TIMEOUT = 20.0
+USER_AGENT = "ABOALI-SOCIAL-AI/1.0"
+
 
 async def fetch_json(client, url):
     try:
@@ -25,11 +30,24 @@ async def fetch_json(client, url):
         response.raise_for_status()
         return response.json()
     except Exception as error:
-        return {"error": str(error)}
+        return {
+            "error": type(error).__name__,
+            "details": str(error)[:300],
+        }
+
+
+def is_zero_price(value):
+    try:
+        return float(value) == 0.0
+    except (TypeError, ValueError):
+        return False
 
 
 async def discover_openrouter(client):
     result = await fetch_json(client, OPENROUTER_URL)
+
+    if not isinstance(result, dict):
+        return []
 
     if "error" in result:
         return []
@@ -37,27 +55,41 @@ async def discover_openrouter(client):
     discovered = []
 
     for model in result.get("data", []):
+        if not isinstance(model, dict):
+            continue
+
         model_id = model.get("id", "")
         pricing = model.get("pricing", {})
 
-        is_free = (
-            model_id.endswith(":free")
-            or (
-                pricing.get("prompt") == "0"
-                and pricing.get("completion") == "0"
-            )
+        if not isinstance(pricing, dict):
+            continue
+
+        prompt_free = is_zero_price(pricing.get("prompt"))
+        completion_free = is_zero_price(
+            pricing.get("completion")
         )
 
-        if is_free:
-            discovered.append({
-                "name": model.get("name", model_id),
-                "model_id": model_id,
-                "provider": "OpenRouter",
-                "category": "language",
-                "access": "free",
-                "api_available": True,
-                "verified": False,
-            })
+        is_free = (
+            model_id.endswith(":free")
+            or (prompt_free and completion_free)
+        )
+
+        if not is_free:
+            continue
+
+        discovered.append({
+            "name": model.get("name", model_id),
+            "model_id": model_id,
+            "provider": "OpenRouter",
+            "category": "language",
+            "access": "catalog_free",
+            "catalog_price_zero": True,
+            "api_available": "not_tested",
+            "free_verified": False,
+            "verified": False,
+            "requires_account_or_key": True,
+            "usage_limits_checked": False,
+        })
 
     return discovered
 
@@ -71,14 +103,21 @@ async def discover_huggingface(client):
     discovered = []
 
     for model in result:
+        if not isinstance(model, dict):
+            continue
+
+        model_id = model.get("id", "")
+
         discovered.append({
-            "name": model.get("id", "Unknown"),
-            "model_id": model.get("id", ""),
+            "name": model_id,
+            "model_id": model_id,
             "provider": "Hugging Face",
             "category": "language",
             "access": "open_weights",
             "api_available": "not_verified",
+            "free_verified": False,
             "verified": False,
+            "requires_hosting_or_execution": True,
             "downloads": model.get("downloads", 0),
         })
 
@@ -87,21 +126,30 @@ async def discover_huggingface(client):
 
 async def discover_all():
     async with httpx.AsyncClient(
-        timeout=20.0,
+        timeout=TIMEOUT,
         follow_redirects=True,
-        headers={"User-Agent": "ABOALI-SOCIAL-AI/1.0"}
+        headers={"User-Agent": USER_AGENT},
     ) as client:
 
-        openrouter = await discover_openrouter(client)
-        huggingface = await discover_huggingface(client)
+        openrouter, huggingface = await asyncio.gather(
+            discover_openrouter(client),
+            discover_huggingface(client),
+        )
 
     return {
         "project": "ABOALI SOCIAL AI",
         "checked_at": datetime.now(
             timezone.utc
         ).isoformat(),
+        "policy": {
+            "free_only": True,
+            "paid_services_allowed": False,
+            "automatic_subscriptions": False,
+            "catalog_listing_is_not_usage_verification": True,
+        },
         "total_discovered": len(openrouter) + len(huggingface),
-        "free_api_models": openrouter,
+        "free_catalog_models": openrouter,
         "open_weight_models": huggingface,
-}
-  
+        "ready_to_use": [],
+        "verification_required": len(openrouter) + len(huggingface),
+    }

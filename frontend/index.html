@@ -75,6 +75,25 @@
       border-radius: 9px;
       font-size: 16px;
     }
+    #platform-accounts { display: grid; gap: 12px; }
+    .platform-account {
+      padding: 14px;
+      background: #172438;
+      border: 1px solid #304158;
+      border-radius: 12px;
+    }
+    .platform-account h4 { margin: 0 0 10px; color: #55d6be; }
+    .platform-account-status {
+      display: inline-block;
+      padding: 6px 10px;
+      margin: 4px 0 10px;
+      border-radius: 20px;
+      background: #34445a;
+      color: #e3eaf3;
+      font-size: 12px;
+    }
+    .platform-account a { display: block; color: #55d6be; margin: 8px 0; }
+    .platform-account button { background: #a94452; color: white; }
     #message { color: #55d6be; }
     footer {
       text-align: center;
@@ -100,42 +119,152 @@
     </section>
 
     <section class="grid">
-      <div class="item">
+      <div class="item" id="research-card"
+        role="button" tabindex="0" onclick="openResearchPanel()">
         <span>🌐</span>
         <h3>البحث والمعرفة</h3>
         <p>البحث العالمي والترجمة</p>
       </div>
-      <div class="item">
+      <div class="item" id="content-card"
+        role="button" tabindex="0" onclick="openContentPanel()">
         <span>✍️</span>
         <h3>صناعة المحتوى</h3>
         <p>كتابة المنشورات والأفكار</p>
       </div>
-      <div class="item">
+      <div class="item" id="image-card"
+        role="button" tabindex="0" onclick="openImagePanel()">
         <span>🎨</span>
         <h3>استوديو الصور</h3>
         <p>التصميم والإبداع</p>
       </div>
-      <div class="item">
+      <div class="item" id="video-card" role="button" tabindex="0"
+        onclick="openVideoPanel();">
         <span>🎬</span>
         <h3>استوديو الفيديو</h3>
         <p>إنتاج المقاطع المرئية</p>
       </div>
-      <div class="item">
+      <div class="item" id="platforms-card" role="button" tabindex="0"
+        onclick="openPlatformsPanel()">
         <span>📱</span>
         <h3>إدارة المنصات</h3>
         <p>إدارة حسابات التواصل</p>
       </div>
-      <div class="item">
+      <div class="item" id="analytics-card" role="button" tabindex="0"
+        onclick="openAnalyticsPanel()">
         <span>📊</span>
         <h3>التحليلات</h3>
         <p>متابعة النتائج والأداء</p>
       </div>
     </section>
 
+
+    <section class="chat" id="research-panel" hidden>
+      <h3>🌐 البحث والمعرفة</h3>
+      <input id="research-query" type="text"
+        placeholder="اكتب موضوع البحث هنا..." maxlength="500">
+      <button id="research-search-button" onclick="searchResearch()">بحث في المصادر العلمية</button>
+      <p id="research-status">اكتب موضوعًا ثم اضغط بحث.</p>
+      <div id="research-results"></div>
+      <button id="research-analyze-button" onclick="analyzeResearch()" hidden>
+        تحليل النتائج بالذكاء الاصطناعي
+      </button>
+      <div id="research-answer"></div>
+    </section>
+
+    <section class="chat" id="content-panel" hidden>
+      <h3>✍️ صناعة المحتوى بالذكاء الاصطناعي</h3>
+      <p>اكتب وصف المحتوى المطلوب، وسيتم توليده لمراجعته قبل استخدامه.</p>
+      <textarea id="content-request" rows="5" maxlength="5000"
+        placeholder="مثال: اكتب منشورًا إعلانيًا لمتجر استيراد في إب..."></textarea>
+      <button id="content-generate-button" onclick="generateContent()">
+        توليد المحتوى
+      </button>
+      <p id="content-status">اكتب طلبك ثم اضغط توليد المحتوى.</p>
+      <div id="content-result"></div>
+      <p>تنبيه: المحتوى الناتج يحتاج إلى مراجعتك قبل اعتماده أو نشره.</p>
+    </section>
+
+    <section class="chat" id="platforms-panel" hidden>
+      <h3>📱 إدارة المنصات الاجتماعية</h3>
+      <p>أضف حساباتك وتابع إدارتها من مكان واحد.</p>
+
+      <form id="platform-account-form" onsubmit="addPlatformAccount(event)">
+        <label for="platform-name">المنصة</label>
+        <select id="platform-name" required>
+          <option value="">اختر المنصة</option>
+          <option>Facebook</option>
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>YouTube</option>
+          <option>X</option>
+        </select>
+
+        <label for="platform-account-name">اسم الحساب</label>
+        <input id="platform-account-name" type="text"
+          maxlength="100" placeholder="اسم الحساب أو اسم المستخدم" required>
+
+        <label for="platform-account-url">رابط الحساب (اختياري)</label>
+        <input id="platform-account-url" type="url"
+          maxlength="500" placeholder="https://...">
+
+        <button type="submit">إضافة الحساب</button>
+      </form>
+
+      <p id="platform-status">الحسابات محفوظة محليًا على هذا الجهاز.</p>
+      <h4>الحسابات المسجلة</h4>
+      <div id="platform-accounts"></div>
+    </section>
+
+    <section class="chat" id="analytics-panel" hidden>
+      <h3>📊 تحليلات الأداء</h3>
+      <p>لوحة متابعة أداء المحتوى والمنصات.</p>
+      <div class="analytics-summary">
+        <p>عدد المنشورات: <strong id="analytics-posts">—</strong></p>
+        <p>إجمالي المشاهدات: <strong id="analytics-views">—</strong></p>
+        <p>التفاعل: <strong id="analytics-engagement">—</strong></p>
+        <p>نمو المتابعين: <strong id="analytics-growth">—</strong></p>
+      </div>
+      <p id="analytics-status">بانتظار ربط مصادر بيانات المنصات. المؤشرات غير متاحة حاليًا.</p>
+    </section>
+
+    <section class="chat" id="video-panel" hidden>
+      <h3>🎬 استوديو الفيديو</h3>
+      <p>صف المقطع المرئي الذي تريد إنتاجه.</p>
+      <textarea id="video-prompt" rows="5" maxlength="3000"
+        placeholder="مثال: إعلان قصير لمتجر استيراد..."></textarea>
+      <label for="video-style">أسلوب الفيديو</label>
+      <select id="video-style">
+        <option value="commercial">إعلاني وتجاري</option>
+        <option value="realistic">واقعي</option>
+        <option value="educational">تعليمي</option>
+        <option value="artistic">إبداعي</option>
+      </select>
+      <button type="button" disabled>سيتم تفعيل التوليد بعد ربط محرك فيديو مجاني</button>
+      <p id="video-status">واجهة استوديو الفيديو قيد التجهيز.</p>
+      <div id="video-result"></div>
+    </section>
+
+    <section class="chat" id="image-panel" hidden>
+      <h3>🎨 استوديو الصور</h3>
+      <p>صف الصورة التي تريد تصميمها وحدد أسلوبها.</p>
+      <textarea id="image-prompt" rows="5" maxlength="3000"
+        placeholder="مثال: تصميم إعلاني أنيق لمتجر استيراد..."></textarea>
+      <label for="image-style">أسلوب التصميم</label>
+      <select id="image-style">
+        <option value="realistic">واقعي</option>
+        <option value="commercial">إعلاني وتجاري</option>
+        <option value="artistic">فني وإبداعي</option>
+        <option value="minimal">بسيط وحديث</option>
+      </select>
+      <button type="button" disabled>سيتم تفعيل التوليد بعد ربط محرك الصور</button>
+      <p id="image-status">واجهة استوديو الصور قيد التجهيز.</p>
+      <div id="image-result"></div>
+    </section>
+
     <section class="chat">
       <h3>المساعد الذكي</h3>
       <textarea id="request" placeholder="اكتب طلبك هنا..."></textarea>
-      <button onclick="sendRequest()">إرسال الطلب</button>
+      <button id="send-chat-button" onclick="sendRequest()">إرسال الطلب</button>
       <p id="message">واجهة تجريبية: لم يتم ربط المساعد بالخادم بعد.</p>
     </section>
   </main>
@@ -145,20 +274,423 @@
   </footer>
 
   <script>
-    function sendRequest() {
-      const request = document.getElementById("request").value.trim();
-      const message = document.getElementById("message");
-      message.textContent = request
-        ? "تم تسجيل طلبك في الواجهة التجريبية. سيتم تفعيل المساعد بعد ربط الخادم."
-        : "يرجى كتابة طلبك أولاً.";
+    async function generateContent() {
+      const input = document.getElementById("content-request");
+      const status = document.getElementById("content-status");
+      const result = document.getElementById("content-result");
+      const button = document.getElementById("content-generate-button");
+      const request = input.value.trim();
+
+      if (!request) {
+        status.textContent = "يرجى كتابة طلب صناعة المحتوى أولاً.";
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = "جارٍ توليد المحتوى، يرجى الانتظار...";
+      result.textContent = "";
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 180000);
+
+      try {
+        const response = await fetch(window.location.protocol + "//" + window.location.hostname + ":8001/api/content/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: request }),
+          signal: controller.signal
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || "تعذر توليد المحتوى.");
+        }
+
+        result.textContent = data.content || "لم يصل محتوى من الخادم.";
+        status.textContent = data.approval_required
+          ? "تم التوليد بنجاح — المحتوى بانتظار مراجعتك."
+          : "تم استلام النتيجة.";
+      } catch (error) {
+        status.textContent = error.name === "AbortError"
+          ? "انتهت مهلة الاتصال أثناء توليد المحتوى."
+          : "تعذر توليد المحتوى: " + error.message;
+      } finally {
+        clearTimeout(timeout);
+        button.disabled = false;
+      }
     }
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("Service Worker:", error));
-  });
-}
-</script>  </script>
+
+    async function sendRequest() {
+      const input = document.getElementById("request");
+      const message = document.getElementById("message");
+      const button = document.getElementById("send-chat-button");
+      const request = input.value.trim();
+
+      if (!request) {
+        message.textContent = "يرجى كتابة طلبك أولاً.";
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = "جارٍ الاتصال بالمساعد الذكي...";
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 30000);
+
+      try {
+        const response = await fetch("http://127.0.0.1:8001/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: request }),
+          signal: controller.signal
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.reply || "تعذر الحصول على الرد.");
+        }
+
+        message.textContent = data.reply;
+      } catch (error) {
+        if (error.name === "AbortError") {
+          message.textContent = "انتهت مهلة الاتصال بعد 30 ثانية.";
+        } else {
+          message.textContent = "تعذر الاتصال بالمساعد: " + error.message;
+        }
+      } finally {
+        clearTimeout(timeout);
+        button.disabled = false;
+      }
+    }
+
+    function hideAllPanels() {
+      [
+        "research-panel",
+        "content-panel",
+        "image-panel",
+        "video-panel",
+        "platforms-panel",
+        "analytics-panel"
+      ].forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.hidden = true;
+      });
+    }
+
+    function openResearchPanel() {
+      hideAllPanels();
+
+      document.getElementById("platforms-panel").hidden = true;
+      document.getElementById("research-panel").hidden = false;
+    }
+
+    document.getElementById("research-card").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openResearchPanel();
+      }
+    });
+
+    function openContentPanel() {
+      hideAllPanels();
+
+      document.getElementById("research-panel").hidden = true;
+      document.getElementById("platforms-panel").hidden = true;
+      const panel = document.getElementById("content-panel");
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("content-card").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openContentPanel();
+      }
+    });
+
+    function openAnalyticsPanel() {
+      hideAllPanels();
+
+      document.getElementById("research-panel").hidden = true;
+      document.getElementById("content-panel").hidden = true;
+      document.getElementById("platforms-panel").hidden = true;
+      document.getElementById("image-panel").hidden = true;
+      document.getElementById("video-panel").hidden = true;
+      const panel = document.getElementById("analytics-panel");
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("analytics-card").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openAnalyticsPanel();
+      }
+    });
+
+    function openVideoPanel() {
+      hideAllPanels();
+      const panel = document.getElementById("video-panel");
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("video-card").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openVideoPanel();
+      }
+    });
+
+    function openImagePanel() {
+      hideAllPanels();
+
+      document.getElementById("research-panel").hidden = true;
+      document.getElementById("content-panel").hidden = true;
+      document.getElementById("platforms-panel").hidden = true;
+      const panel = document.getElementById("image-panel");
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("image-card").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openImagePanel();
+      }
+    });
+
+    function openPlatformsPanel() {
+      hideAllPanels();
+
+      document.getElementById("research-panel").hidden = true;
+      const panel = document.getElementById("platforms-panel");
+      panel.hidden = false;
+      renderPlatformAccounts();
+    }
+
+    function getPlatformAccounts() {
+      try {
+        const data = JSON.parse(localStorage.getItem("aboali_platform_accounts") || "[]");
+        return Array.isArray(data) ? data : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderPlatformAccounts() {
+      const box = document.getElementById("platform-accounts");
+      const accounts = getPlatformAccounts();
+      box.replaceChildren();
+
+      if (!accounts.length) {
+        box.textContent = "لا توجد حسابات مضافة حتى الآن.";
+        return;
+      }
+
+      accounts.forEach((account, index) => {
+        const item = document.createElement("article");
+        item.className = "platform-account";
+
+        const title = document.createElement("h4");
+        title.textContent = (account.platform || "منصة") + " — " + (account.name || "حساب بدون اسم");
+        item.appendChild(title);
+
+        const status = document.createElement("span");
+        status.className = "platform-account-status";
+        status.textContent = "محفوظ محليًا — غير مرتبط فعليًا";
+        item.appendChild(status);
+
+        if (account.url) {
+          const link = document.createElement("a");
+          link.href = account.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "فتح الحساب";
+          item.appendChild(link);
+        }
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "حذف الحساب";
+        remove.onclick = () => {
+          const updated = getPlatformAccounts();
+          updated.splice(index, 1);
+          try {
+            localStorage.setItem("aboali_platform_accounts", JSON.stringify(updated));
+            renderPlatformAccounts();
+            document.getElementById("platform-status").textContent = "تم حذف الحساب من القائمة المحلية.";
+          } catch {
+            document.getElementById("platform-status").textContent = "تعذر حفظ التغيير على الجهاز.";
+          }
+        };
+        item.appendChild(remove);
+        box.appendChild(item);
+      });
+    }
+
+    function addPlatformAccount(event) {
+      event.preventDefault();
+
+      const platform = document.getElementById("platform-name").value;
+      const name = document.getElementById("platform-account-name").value.trim();
+      const url = document.getElementById("platform-account-url").value.trim();
+      const status = document.getElementById("platform-status");
+
+      if (!platform || !name) {
+        status.textContent = "يرجى اختيار المنصة وكتابة اسم الحساب.";
+        return;
+      }
+
+      const accounts = getPlatformAccounts();
+      accounts.push({ platform, name, url });
+
+      try {
+        localStorage.setItem("aboali_platform_accounts", JSON.stringify(accounts));
+        document.getElementById("platform-account-form").reset();
+        status.textContent = "تمت إضافة الحساب وحفظه على هذا الجهاز.";
+        renderPlatformAccounts();
+      } catch {
+        status.textContent = "تعذر الحفظ. تحقق من مساحة التخزين المتاحة.";
+      }
+    }
+
+    async function searchResearch() {
+      const query = document.getElementById("research-query").value.trim();
+      const status = document.getElementById("research-status");
+      const resultsBox = document.getElementById("research-results");
+      const button = document.getElementById("research-search-button");
+      const analyzeButton = document.getElementById("research-analyze-button");
+
+      if (!query) {
+        status.textContent = "يرجى كتابة موضوع البحث أولاً.";
+        return;
+      }
+
+      button.disabled = true;
+      analyzeButton.hidden = true;
+      resultsBox.replaceChildren();
+      document.getElementById("research-answer").textContent = "";
+      status.textContent = "جارٍ البحث في المصادر العلمية...";
+
+      try {
+        const response = await fetch("http://127.0.0.1:8001/api/research/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, limit: 5 })
+        });
+
+        status.textContent = "وصلت استجابة الخادم، جارٍ قراءة البيانات...";
+        const data = await response.json();
+        status.textContent = "تمت قراءة البيانات بنجاح، جارٍ عرض النتائج...";
+        if (!response.ok) throw new Error(data.detail || "تعذر تنفيذ البحث.");
+
+        const results = data.results || [];
+        if (!results.length) {
+          status.textContent = "لم نعثر على نتائج. راجع اتصال المصادر وحاول لاحقًا.";
+          return;
+        }
+
+        status.textContent = "عدد النتائج: " + results.length;
+
+        for (const item of results) {
+          const article = document.createElement("article");
+          const title = document.createElement("h4");
+          title.textContent = item.title || "عنوان غير متوفر";
+          article.appendChild(title);
+
+          const details = document.createElement("p");
+          details.textContent =
+            "المؤلفون: " + ((Array.isArray(item.authors) ? item.authors.join("، ") : (item.authors || "")) || "غير محدد") +
+            " | السنة: " + (item.published || "غير محددة") +
+            " | المصدر: " + (item.source || "غير محدد");
+          article.appendChild(details);
+
+          if (item.abstract) {
+            const abstract = document.createElement("p");
+            abstract.textContent = item.abstract;
+            article.appendChild(abstract);
+          }
+
+          const url = item.url || (item.doi ? "https://doi.org/" + item.doi : "");
+          if (url && /^https:\/\/[^\s]+$/i.test(url)) {
+            const link = document.createElement("a");
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "فتح المصدر";
+            article.appendChild(link);
+          }
+
+          article.style.padding = "12px";
+          article.style.margin = "10px 0";
+          article.style.border = "1px solid #888";
+          article.style.borderRadius = "10px";
+          resultsBox.appendChild(article);
+        }
+
+        analyzeButton.hidden = false;
+      } catch (error) {
+        status.textContent = "تعذر البحث: " + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function analyzeResearch() {
+      const query = document.getElementById("research-query").value.trim();
+      const button = document.getElementById("research-analyze-button");
+      const output = document.getElementById("research-answer");
+
+      button.disabled = true;
+      output.textContent = "جارٍ تحليل النتائج. قد يستغرق ذلك بعض الوقت...";
+
+      try {
+        const response = await fetch("http://127.0.0.1:8001/api/research/answer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, limit: 5 })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "تعذر تحليل النتائج.");
+
+        output.replaceChildren();
+
+        const answer = document.createElement("p");
+        answer.textContent = data.answer || data.message || "لم تتوفر إجابة.";
+        output.appendChild(answer);
+
+        if (data.references && data.references.length) {
+          const heading = document.createElement("h4");
+          heading.textContent = "المراجع";
+          output.appendChild(heading);
+
+          for (const ref of data.references) {
+            const item = document.createElement("p");
+            item.textContent =
+              (ref.title || "مرجع") + " — " + (ref.doi || ref.url || "");
+            output.appendChild(item);
+          }
+        }
+      } catch (error) {
+        output.textContent = "تعذر التحليل: " + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.error("Service Worker:", error));
+      });
+    }
+  </script>
 </body>
 </html>
